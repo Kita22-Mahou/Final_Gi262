@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
@@ -12,12 +12,15 @@ public class Bullet : MonoBehaviour
         dir = direction;
         dmg = damage;
         owner = p;
+
+        // หระสุนหันตามทิศทางที่ผู้เล่นเดิน
+        transform.up = dir;
         Destroy(gameObject, 3f);
     }
 
     void Update()
     {
-        transform.Translate(dir * bulletSpeed * Time.deltaTime);
+        transform.Translate(dir * bulletSpeed * Time.deltaTime, Space.World);
     }
 
     void OnTriggerEnter2D(Collider2D col)
