@@ -16,16 +16,21 @@ public class Enemy : Character
     [SerializeField] private int[] items;              // index ของ item ที่ดรอปได้
     [SerializeField] private GameObject[] itemPrefabs; // 0 = Heal, 1 = AttackSpeed
 
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
     void Start()
     {
         target = GameObject.FindWithTag("Player").transform;
         EnemyManager.Instance.Register(this);
+
+        
     }
 
     void Update()
     {
         if (target == null) return;
         ChaseMovement();
+        Flip();
         attackTimer += Time.deltaTime;
     }
 
@@ -88,4 +93,26 @@ public class Enemy : Character
         target.GetComponent<Player>().AddScore(scoreValue);
         base.Die();
     }
+
+
+
+    // ให้ enemy หันซ้ายขวา
+    private void Flip()
+    { 
+        float dir = target.position.x - transform.position.x;
+        if (dir > 0)
+        {
+            spriteRenderer.flipX = false;
+
+        }
+        else if (dir < 0)
+        { 
+            spriteRenderer.flipX=true;
+        
+        
+        }
+    
+    
+    }
+
 }

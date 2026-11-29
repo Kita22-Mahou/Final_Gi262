@@ -21,6 +21,12 @@ public class Player : Character
     [SerializeField] private float guaranteeCooldown;
     [SerializeField] private float time;
 
+    // Animation
+    [SerializeField] private SpriteRenderer SpriteRenderer;
+    [SerializeField] private Animator animator;
+    private float xPositionLastFrame;   
+
+
     protected override void Awake()
     {
         base.Awake();
@@ -50,6 +56,8 @@ public class Player : Character
                 buffAmount = 0f;
             }
         }
+
+        FlipCharaterX();
     }
 
     void FixedUpdate()
@@ -65,6 +73,12 @@ public class Player : Character
 
         if (moveDir != Vector2.zero)
             lastDir = moveDir;
+
+        // เรียกใช้อนิเมชั่นเดิน
+        if (animator != null)
+        {
+            animator.SetBool("Isrunning",moveDir != Vector2.zero);
+        }
     }
 
     public void Shoot()
@@ -127,4 +141,26 @@ public class Player : Character
             time = 0;
         }
     }
+
+    // ให้ player หันซ้ายขวา
+    private void FlipCharaterX()
+    {
+        if (moveDir.x > 0)
+        { 
+            SpriteRenderer.flipX = false;
+
+
+        }
+        else if (moveDir.x < 0)
+        {
+            SpriteRenderer.flipX = true;
+        }
+
+
+
+    }
+
+
+   
+
 }
