@@ -6,6 +6,7 @@ public class Bullet : MonoBehaviour
     [SerializeField] private int dmg;
     [SerializeField] private float bulletSpeed = 1;
     private Player owner;
+    [SerializeField] private LayerMask wallLayer;
 
     public void Init(Vector2 direction, int damage, Player p)
     {
@@ -13,7 +14,6 @@ public class Bullet : MonoBehaviour
         dmg = damage;
         owner = p;
 
-        // หระสุนหันตามทิศทางที่ผู้เล่นเดิน
         transform.up = dir;
         Destroy(gameObject, 3f);
     }
@@ -25,6 +25,15 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D col)
     {
+        if (owner != null && col.gameObject == owner.gameObject)
+            return;
+
+        if ((wallLayer.value & (1 << col.gameObject.layer)) != 0)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Enemy e = col.GetComponent<Enemy>();
         if (e != null)
         {
