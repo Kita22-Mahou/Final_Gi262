@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class Player : Character
 {
@@ -73,6 +73,7 @@ public class Player : Character
             }
         }
 
+        HpUpdate();
         FlipCharaterX();
     }
 
@@ -205,6 +206,7 @@ public class Player : Character
 
     private void HpUpdate()
     {
-
+        slider.maxValue = MaxHP;
+        slider.value = currentHP;
     }
 }

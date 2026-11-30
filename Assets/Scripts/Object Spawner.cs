@@ -6,6 +6,10 @@ using static UnityEditor.PlayerSettings;
 
 public class ObjectSpawner : MonoBehaviour
 {
+    [Header("Spawn Collision Check")]
+    [SerializeField] private float spawnCheckRadius = 2f;
+    [SerializeField] private int maxSpawnAttempts = 30;
+
     private Wave wave;
 
     [Header("Spawn Settings")]
@@ -18,8 +22,6 @@ public class ObjectSpawner : MonoBehaviour
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
     private bool previousWaveState;
-
-    public Transform spawnBlocked;
 
     [SerializeField] private NavMeshSurface navMeshSurface;
 
@@ -63,29 +65,60 @@ public class ObjectSpawner : MonoBehaviour
 
     private void SpawnObjectNew()
     {
-        int randomPoint = Random.Range(0, spawnPoints.Length);
-        Vector2 spawnPoint = new Vector2(spawnPoints[randomPoint].position.x , spawnPoints[randomPoint].position.y);
-
         int objectVariant = Random.Range(0, objects.Length);
 
-        if (spawnBlocked != null)
+        for (int i = 0; i < maxSpawnAttempts; i++)
         {
-            if (objects[objectVariant].name == spawnBlocked.gameObject.name)
+            int randomPoint = Random.Range(0, spawnPoints.Length);
+
+            Vector2 spawnPoint = spawnPoints[randomPoint].position;
+
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(
+                spawnPoint,
+                spawnCheckRadius
+            );
+
+            bool isBlocked = false;
+
+            foreach (Collider2D col in colliders)
             {
-                SpawnObjectNew();
-                return;
+                Transform current = col.transform;
+
+                // ตรวจสอบ Tag ของตัวเองและ Parent
+                while (current != null)
+                {
+                    if (current.CompareTag("Player"))
+                    {
+                        isBlocked = true;
+                        break;
+                    }
+
+                    current = current.parent;
+                }
+
+                if (isBlocked)
+                    break;
             }
+
+            // ถ้ามี Player ให้สุ่มตำแหน่งใหม่
+            if (isBlocked)
+                continue;
+
+            // ถ้าปลอดภัย ให้ Spawn
+            GameObject obj = Instantiate(
+                objects[objectVariant],
+                spawnPoint,
+                objects[objectVariant].transform.rotation,
+                transform.parent
+            );
+
+            spawnedObjects.Add(obj);
+            spawnedObjectAmount++;
+
+            return;
         }
 
-        GameObject obj = Instantiate(
-            objects[objectVariant],
-            spawnPoint,
-            objects[objectVariant].transform.rotation,
-            transform.parent
-        );
-
-        spawnedObjects.Add(obj);
-        spawnedObjectAmount++;
+        Debug.LogWarning("Cannot find a safe spawn position!");
     }
 
     private void SpawnObject()

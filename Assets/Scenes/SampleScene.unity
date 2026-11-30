@@ -520,7 +520,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &211371789
 GameObject:
@@ -20859,7 +20859,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &277782184
 GameObject:
@@ -21029,7 +21029,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &325691763
 GameObject:
@@ -21121,7 +21121,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &326083150
 GameObject:
@@ -21213,7 +21213,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &392448373
 GameObject:
@@ -21305,7 +21305,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &399749656
 GameObject:
@@ -21397,7 +21397,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &441007537
 GameObject:
@@ -21662,7 +21662,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &519420028
 GameObject:
@@ -22030,7 +22030,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &619394800
 GameObject:
@@ -22364,7 +22364,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &844736338
 GameObject:
@@ -22377,7 +22377,7 @@ GameObject:
   - component: {fileID: 844736339}
   - component: {fileID: 844736340}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: Hp Bar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22401,7 +22401,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 149}
+  m_AnchoredPosition: {x: 0, y: 92}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &844736340
@@ -58949,7 +58949,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &1200025774
 GameObject:
@@ -59335,7 +59335,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &1332564031
 GameObject:
@@ -59404,6 +59404,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c04ea729f8ff4d4bb75f4e2311aa011, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectSpawner
+  spawnCheckRadius: 7
+  maxSpawnAttempts: 30
   spawnPoints:
   - {fileID: 392448374}
   - {fileID: 497908651}
@@ -59427,7 +59429,6 @@ MonoBehaviour:
   spawnRange: 15
   wantedAmount: 4
   spawnedObjectAmount: 0
-  spawnBlocked: {fileID: 0}
   navMeshSurface: {fileID: 1200025777}
 --- !u!1 &1394823501
 GameObject:
@@ -59519,7 +59520,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &1445526619
 GameObject:
@@ -59600,11 +59601,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4591f44b5466b2943953aed828c5dd91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  damage: 10
+  damage: 1000
   speed: 7
   currentHP: 0
   MaxHP: 100
-  attackSpeed: 0.5
+  attackSpeed: 0.1
   score: 0
   bulletPrefab: {fileID: 2397600568428068860, guid: 5cdf039e9651c5e45b48ff49c8ffbaf4, type: 3}
   maxBuffTime: 15
@@ -59614,6 +59615,7 @@ MonoBehaviour:
   SpriteRenderer: {fileID: 1488432170}
   animator: {fileID: 1488432173}
   firePoint: {fileID: 0}
+  slider: {fileID: 844736340}
 --- !u!50 &1488432169
 Rigidbody2D:
   serializedVersion: 5
@@ -59988,7 +59990,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &1699605277
 GameObject:
@@ -60203,8 +60205,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -60272,7 +60274,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1, y: -1}
+  m_AnchoredPosition: {x: -218, y: -1}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!1 &1738231679
@@ -60338,10 +60340,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -60358,8 +60360,8 @@ Canvas:
   m_GameObject: {fileID: 1738231679}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 519420031}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -60499,7 +60501,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &1925334968
 GameObject:
@@ -60591,7 +60593,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 7, y: 7}
   m_EdgeRadius: 0
 --- !u!1 &1969707131
 GameObject:

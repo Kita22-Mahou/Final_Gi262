@@ -204,7 +204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccbca57e51ed3fe46b9b7889a1fb7903, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  damage: 1
+  damage: 10
   speed: 2
   currentHP: 0
   MaxHP: 1
