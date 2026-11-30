@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UIElements;
 
 public class Player : Character
 {
@@ -26,15 +27,31 @@ public class Player : Character
     [SerializeField] private Animator animator;
     private float xPositionLastFrame;
 
+    [Header("Aim")]
+    [SerializeField] private Transform firePoint;
+    private Vector2 aimDir = Vector2.right;
+    private Camera cam;
+    private bool facingLeft;
+    private Vector3 gunPivotStartPos;
+
+    [Header("HP Bar")]
+    [SerializeField] private Slider slider;
+
     protected override void Awake()
     {
         base.Awake();
         rb = GetComponent<Rigidbody2D>();
+
+        cam = Camera.main;
+
+        if (firePoint != null)
+            gunPivotStartPos = firePoint.localPosition;
     }
 
     void Update()
     {
         Movement();
+        Aim();
         GuaranteeHealDropChecker();
 
         // ยิงอัตโนมัติ
@@ -80,13 +97,41 @@ public class Player : Character
         }
     }
 
+    private void Aim()
+    {
+        Vector2 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
+
+        float dx = mouseWorld.x - transform.position.x;
+        if (Mathf.Abs(dx) > 0.05f)
+            facingLeft = dx < 0;
+
+        if (firePoint != null)
+        {
+            float x = Mathf.Abs(gunPivotStartPos.x);
+            firePoint.localPosition = new Vector3(
+                facingLeft ? -x : x, gunPivotStartPos.y, gunPivotStartPos.z);
+        }
+
+        Vector2 origin = firePoint != null ? (Vector2)firePoint.position : (Vector2)transform.position;
+        Vector2 dir = mouseWorld - origin;
+        if (dir.sqrMagnitude > 0.0001f)
+            aimDir = dir.normalized;
+
+        if (firePoint != null)
+        {
+            float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
+            firePoint.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
+    }
+
     public void Shoot()
     {
-        GameObject b = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-        b.GetComponent<Bullet>().Init(lastDir, damage, this);
+        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position;
+
+        GameObject b = Instantiate(bulletPrefab, spawnPos, Quaternion.identity);
+        b.GetComponent<Bullet>().Init(aimDir, damage, this);
 
         AudioManager.Instance.PlayShoot();
-
     }
 
     //ยิงไปที่ Enemy ที่ใกล้ที่สุด
@@ -155,23 +200,11 @@ public class Player : Character
     // ให้ player หันซ้ายขวา
     private void FlipCharaterX()
     {
-        if (moveDir.x > 0)
-        { 
-            SpriteRenderer.flipX = false;
-
-
-        }
-        else if (moveDir.x < 0)
-        {
-            SpriteRenderer.flipX = true;
-        }
-
-
-
+        SpriteRenderer.flipX = facingLeft;
     }
 
- 
+    private void HpUpdate()
+    {
 
-
-
+    }
 }

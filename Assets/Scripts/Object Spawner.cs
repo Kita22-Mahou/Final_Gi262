@@ -1,4 +1,5 @@
 ﻿
+using NavMeshPlus.Components;
 using System.Collections.Generic;
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
@@ -19,6 +20,11 @@ public class ObjectSpawner : MonoBehaviour
     private bool previousWaveState;
 
     public Transform spawnBlocked;
+
+    [SerializeField] private NavMeshSurface navMeshSurface;
+
+    private bool isBaked = true;
+    private bool isFinished = true;
 
     private void Start()
     {
@@ -41,6 +47,17 @@ public class ObjectSpawner : MonoBehaviour
         if (wave.isWaveStopped && spawnedObjectAmount < wantedAmount)
         {
             SpawnObjectNew();
+        }
+
+        if (spawnedObjectAmount == wantedAmount)
+        {
+            isFinished = true;
+        }
+
+        if (isFinished && !isBaked)
+        {
+            navMeshSurface.BuildNavMesh();
+            isBaked = true;
         }
     }
 
@@ -105,6 +122,8 @@ public class ObjectSpawner : MonoBehaviour
 
     private void ResetSpawner()
     {
+        isBaked = false;
+        isFinished = false;
         spawnedObjectAmount = 0;
         DestroyOldObject();
     }

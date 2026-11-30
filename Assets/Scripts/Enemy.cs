@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy : Character
 {
@@ -11,6 +12,7 @@ public class Enemy : Character
 
     [SerializeField] private float speed;
 
+    private NavMeshAgent agent;
     private Rigidbody2D rb;
     private Transform target;
     private float attackTimer;
@@ -27,13 +29,20 @@ public class Enemy : Character
     {
         rb = GetComponent<Rigidbody2D>();
         target = GameObject.FindWithTag("Player").transform;
+
+        agent = GetComponent<NavMeshAgent>();
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+
         EnemyManager.Instance.Register(this);
     }
 
     void Update()
     {
+        agent.SetDestination(target.position);
+
         if (target == null) return;
-        ChaseMovement();
+        //ChaseMovement();
         Flip();
         attackTimer += Time.deltaTime;
     }

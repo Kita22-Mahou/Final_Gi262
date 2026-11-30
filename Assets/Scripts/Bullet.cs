@@ -25,7 +25,7 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D col)
     {
-        Enemy e = col.GetComponent<Enemy>();
+            Enemy e = col.GetComponent<Enemy>();
         if (e != null)
         {
             e.TakeDamage(dmg);

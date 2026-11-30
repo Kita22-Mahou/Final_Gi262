@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 5042807852020716407}
   - component: {fileID: 3165979615980574625}
   - component: {fileID: 546038483709695875}
+  - component: {fileID: 8263014452613205874}
   m_Layer: 7
   m_Name: Wall Object
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -199,3 +200,19 @@ PolygonCollider2D:
       - {x: 0.6010559, y: 0.47791824}
       - {x: 0.60139656, y: 0.5256983}
   m_UseDelaunayMesh: 1
+--- !u!114 &8263014452613205874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6048143969230318026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffff
