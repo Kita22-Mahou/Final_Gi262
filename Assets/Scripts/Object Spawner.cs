@@ -18,6 +18,8 @@ public class ObjectSpawner : MonoBehaviour
 
     private bool previousWaveState;
 
+    public Transform spawnBlocked;
+
     private void Start()
     {
         wave = GetComponent<Wave>();
@@ -48,6 +50,15 @@ public class ObjectSpawner : MonoBehaviour
         Vector2 spawnPoint = new Vector2(spawnPoints[randomPoint].position.x , spawnPoints[randomPoint].position.y);
 
         int objectVariant = Random.Range(0, objects.Length);
+
+        if (spawnBlocked != null)
+        {
+            if (objects[objectVariant].name == spawnBlocked.gameObject.name)
+            {
+                SpawnObjectNew();
+                return;
+            }
+        }
 
         GameObject obj = Instantiate(
             objects[objectVariant],
