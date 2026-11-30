@@ -59601,11 +59601,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4591f44b5466b2943953aed828c5dd91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  damage: 1000
+  damage: 100
   speed: 7
   currentHP: 0
   MaxHP: 100
-  attackSpeed: 0.1
+  attackSpeed: 0.5
   score: 0
   bulletPrefab: {fileID: 2397600568428068860, guid: 5cdf039e9651c5e45b48ff49c8ffbaf4, type: 3}
   maxBuffTime: 15
