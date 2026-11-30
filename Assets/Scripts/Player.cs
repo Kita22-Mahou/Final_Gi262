@@ -24,8 +24,7 @@ public class Player : Character
     // Animation
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Animator animator;
-    private float xPositionLastFrame;   
-
+    private float xPositionLastFrame;
 
     protected override void Awake()
     {
@@ -85,6 +84,9 @@ public class Player : Character
     {
         GameObject b = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
         b.GetComponent<Bullet>().Init(lastDir, damage, this);
+
+        AudioManager.Instance.PlayShoot();
+
     }
 
     //ยิงไปที่ Enemy ที่ใกล้ที่สุด
@@ -160,7 +162,8 @@ public class Player : Character
 
     }
 
+ 
 
-   
+
 
 }
