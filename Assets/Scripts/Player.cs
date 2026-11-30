@@ -120,11 +120,19 @@ public class Player : Character
     {
         score += amount;
         Debug.Log("Score: " + score);
+
+        if (ScoreUI.Instance != null)
+        {
+            ScoreUI.Instance.UpdateScore(score);
+        }
     }
 
     protected override void Die()
     {
         Debug.Log("Game Over! Score: " + score);
+
+        if (GameOverUI.Instance != null)
+            GameOverUI.Instance.Show(score);
         base.Die();
     }
 
