@@ -12,8 +12,7 @@ GameObject:
   - component: {fileID: 2046915963950275869}
   - component: {fileID: 462742463208880721}
   - component: {fileID: 5935895468605295582}
-  - component: {fileID: 8180917787900722580}
-  - component: {fileID: -1341536480800223843}
+  - component: {fileID: 8074650253817643387}
   m_Layer: 0
   m_Name: Bullet 3
   m_TagString: Untagged
@@ -132,11 +131,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   dmg: 0
   bulletSpeed: 30
+<<<<<<<< HEAD:Assets/Prefabs/Bullet.prefab
   wallLayer:
     serializedVersion: 2
-    m_Bits: 128
---- !u!60 &8180917787900722580
-PolygonCollider2D:
+    m_Bits: 192
+--- !u!58 &4291786289123892695
+========
+--- !u!58 &8074650253817643387
+>>>>>>>> main-fork-copy:Assets/Prefabs/Bullet 3.prefab
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -170,54 +173,4 @@ PolygonCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.22222222, y: 0.44444445}
-    newSize: {x: 0.22222222, y: 0.44444445}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -0.055555556, y: 0.22222222}
-      - {x: -0.058354616, y: 0.16703418}
-      - {x: -0.11111111, y: 0.16666667}
-      - {x: -0.11111111, y: -0.16666667}
-      - {x: -0.05871582, y: -0.16861317}
-      - {x: -0.057495806, y: -0.22222222}
-      - {x: 0.055555556, y: -0.22222222}
-      - {x: 0.057890654, y: -0.16846824}
-      - {x: 0.11111111, y: -0.16666667}
-      - {x: 0.11111111, y: 0.16666667}
-      - {x: 0.05704379, y: 0.16737473}
-      - {x: 0.055555556, y: 0.22222222}
-  m_UseDelaunayMesh: 1
---- !u!50 &-1341536480800223843
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6444195288193570937}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Radius: 0.22222222

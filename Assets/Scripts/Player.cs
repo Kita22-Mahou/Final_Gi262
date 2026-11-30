@@ -8,14 +8,8 @@ public class Player : Character
     [SerializeField] private GameObject bulletPrefab;
     private Rigidbody2D rb;
 
-    [Header("Aim")]
-    [SerializeField] private Transform firePoint;
-    private Vector2 aimDir = Vector2.right;
-    private Camera cam;
-    private bool facingLeft;
-    private Vector3 gunPivotStartPos;
-
     private Vector2 moveDir;
+    private Vector2 lastDir = Vector2.right;
     private float shootTimer;
 
     private float buffTimeLeft = 0f;
@@ -27,24 +21,20 @@ public class Player : Character
     [SerializeField] private float guaranteeCooldown;
     [SerializeField] private float time;
 
+    // Animation
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Animator animator;
     private float xPositionLastFrame;
-
 
     protected override void Awake()
     {
         base.Awake();
         rb = GetComponent<Rigidbody2D>();
-        cam = Camera.main;
-        if (firePoint != null)
-            gunPivotStartPos = firePoint.localPosition;
     }
 
     void Update()
     {
         Movement();
-        Aim();
         GuaranteeHealDropChecker();
 
         // ยิงอัตโนมัติ
@@ -80,46 +70,35 @@ public class Player : Character
         float y = Input.GetAxisRaw("Vertical");
         moveDir = new Vector2(x, y).normalized;
 
+        if (moveDir != Vector2.zero)
+            lastDir = moveDir;
+
+        // เรียกใช้อนิเมชั่นเดิน
         if (animator != null)
         {
-            animator.SetBool("Isrunning", moveDir != Vector2.zero);
-        }
-    }
-
-    private void Aim()
-    {
-        Vector2 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
-
-        float dx = mouseWorld.x - transform.position.x;
-        if (Mathf.Abs(dx) > 0.05f)
-            facingLeft = dx < 0;
-
-        if (firePoint != null)
-        {
-            float x = Mathf.Abs(gunPivotStartPos.x);
-            firePoint.localPosition = new Vector3(
-                facingLeft ? -x : x, gunPivotStartPos.y, gunPivotStartPos.z);
-        }
-
-        Vector2 origin = firePoint != null ? (Vector2)firePoint.position : (Vector2)transform.position;
-        Vector2 dir = mouseWorld - origin;
-        if (dir.sqrMagnitude > 0.0001f)
-            aimDir = dir.normalized;
-
-        if (firePoint != null)
-        {
-            float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
-            firePoint.rotation = Quaternion.Euler(0f, 0f, angle);
+            animator.SetBool("Isrunning",moveDir != Vector2.zero);
         }
     }
 
     public void Shoot()
     {
-        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position;
+        GameObject b = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        b.GetComponent<Bullet>().Init(lastDir, damage, this);
 
-        GameObject b = Instantiate(bulletPrefab, spawnPos, Quaternion.identity);
-        b.GetComponent<Bullet>().Init(aimDir, damage, this);
+        AudioManager.Instance.PlayShoot();
+
     }
+
+    //ยิงไปที่ Enemy ที่ใกล้ที่สุด
+    //public void Shoot()
+    //{
+    //    Enemy nearest = EnemyManager.Instance.FindNearest(transform.position);
+    //    if (nearest == null) return;   // ไม่มี enemy ก็ไม่ยิง
+
+    //    Vector2 dir = (nearest.transform.position - transform.position).normalized;
+    //    GameObject b = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+    //    b.GetComponent<Bullet>().Init(dir, damage, this);
+    //}
 
     public void Heal(int healAmout)
     {
@@ -141,11 +120,19 @@ public class Player : Character
     {
         score += amount;
         Debug.Log("Score: " + score);
+
+        if (ScoreUI.Instance != null)
+        {
+            ScoreUI.Instance.UpdateScore(score);
+        }
     }
 
     protected override void Die()
     {
         Debug.Log("Game Over! Score: " + score);
+
+        if (GameOverUI.Instance != null)
+            GameOverUI.Instance.Show(score);
         base.Die();
     }
 
@@ -165,9 +152,26 @@ public class Player : Character
         }
     }
 
-    // [แก้] ให้ player หันซ้ายขวาตามเมาส์ ใช้ facingLeft ตัวเดียวกับ GunPivot จึงหันไปพร้อมกัน
+    // ให้ player หันซ้ายขวา
     private void FlipCharaterX()
     {
-        SpriteRenderer.flipX = facingLeft;
+        if (moveDir.x > 0)
+        { 
+            SpriteRenderer.flipX = false;
+
+
+        }
+        else if (moveDir.x < 0)
+        {
+            SpriteRenderer.flipX = true;
+        }
+
+
+
     }
+
+ 
+
+
+
 }

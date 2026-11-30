@@ -16,6 +16,8 @@ public class Enemy : Character
     [SerializeField] private int[] items;              // index ของ item ที่ดรอปได้
     [SerializeField] private GameObject[] itemPrefabs; // 0 = Heal, 1 = AttackSpeed
 
+    
+
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     void Start()
@@ -71,6 +73,7 @@ public class Enemy : Character
         {
             Debug.Log("LowHP Guarantee Dropped");
             Instantiate(itemPrefabs[0], transform.position, Quaternion.identity);
+          
             target.GetComponent<Player>().isPlayerLowHPGuaranteeDropped = true;
             return;
         }
@@ -81,10 +84,17 @@ public class Enemy : Character
             if (roll < cumulative)
             {
                 Instantiate(itemPrefabs[i], transform.position, Quaternion.identity);
+                PlayDropSound();
                 return;
             }
         }
     }
+
+    private void PlayDropSound()
+    {
+        AudioManager.Instance.PlayDrop();
+    }
+
 
     protected override void Die()
     {

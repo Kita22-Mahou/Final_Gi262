@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public abstract class Item : MonoBehaviour
 {
@@ -6,6 +6,8 @@ public abstract class Item : MonoBehaviour
     protected abstract void Use(Player player);
 
     [SerializeField] private float lifeTime = 10f;
+
+  
 
     void Start()
     {
@@ -18,6 +20,7 @@ public abstract class Item : MonoBehaviour
         if (p != null)
         {
             Use(p);
+           AudioManager.Instance.PlayPickup();
             Destroy(gameObject);  
         }
     }
