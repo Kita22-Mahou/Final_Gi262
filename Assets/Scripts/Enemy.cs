@@ -19,8 +19,6 @@ public class Enemy : Character
     [SerializeField] private int[] items;              // index ของ item ที่ดรอปได้
     [SerializeField] private GameObject[] itemPrefabs; // 0 = Heal, 1 = AttackSpeed
 
-    
-
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     void Start()

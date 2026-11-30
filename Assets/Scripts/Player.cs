@@ -180,7 +180,7 @@ public class Player : Character
 
         if (GameOverUI.Instance != null)
             GameOverUI.Instance.Show(score);
-        base.Die();
+        Time.timeScale = 0.0f;
     }
 
     private void GuaranteeHealDropChecker()
