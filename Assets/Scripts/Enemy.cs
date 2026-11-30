@@ -9,6 +9,9 @@ public class Enemy : Character
     [SerializeField] private int hpPerWave = 5;        // HP เพิ่มต่อ wave
     [SerializeField] private int wavesPerDamage = 2;   // ทุกกี่ wave ดาเมจ +1
 
+    [SerializeField] private float speed;
+
+    private Rigidbody2D rb;
     private Transform target;
     private float attackTimer;
 
@@ -22,10 +25,9 @@ public class Enemy : Character
 
     void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
         target = GameObject.FindWithTag("Player").transform;
         EnemyManager.Instance.Register(this);
-
-        
     }
 
     void Update()
@@ -38,7 +40,8 @@ public class Enemy : Character
 
     public void ChaseMovement()
     {
-        transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
+        Vector2 moveDirection = ((Vector2)target.position - rb.position).normalized;
+        rb.linearVelocity = moveDirection * speed;
     }
 
     public void Attack()
