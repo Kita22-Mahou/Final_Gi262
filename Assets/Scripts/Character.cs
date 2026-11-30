@@ -31,6 +31,6 @@ public class Character : MonoBehaviour
 
     protected virtual void Die()
     {
-        Destroy(gameObject);
+        Time.timeScale = 0f;
     }
 }

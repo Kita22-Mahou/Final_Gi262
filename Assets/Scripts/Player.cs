@@ -41,6 +41,7 @@ public class Player : Character
     {
         base.Awake();
         rb = GetComponent<Rigidbody2D>();
+        Time.timeScale = 1f;
 
         cam = Camera.main;
 
